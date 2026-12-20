@@ -277,23 +277,6 @@
         </form>
       </div>
 
-      <!-- ورود سریع با کد جلسه (مناسب استفاده با یک گوشی برای جلسه دبیر دیگر) -->
-      <div class="bg-white rounded-3xl shadow-md border border-slate-200/80 p-5 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-black text-slate-800">📱 ورود سریع با کد جلسه</h2>
-          <span class="text-[11px] font-bold text-leaf-700 bg-leaf-50 px-2.5 py-0.5 rounded-full">لینک حضور و غیاب</span>
-        </div>
-        <p class="text-xs text-slate-500 leading-relaxed">
-          کد ۶ حرفی یا لینک جلسه ارسالی دبیر را وارد کنید تا مستقیم صفحه ثبت حضور جلسه باز شود:
-        </p>
-        <form data-submit="handleOpenByCode" class="flex gap-2">
-          <input type="text" id="quickSessionCodeInput" required dir="ltr" placeholder="کد جلسه (مثلاً: a8k3m2) یا لینک" class="flex-1 text-left rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs outline-none focus:bg-white focus:border-brand-500" />
-          <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shrink-0 transition">
-            باز کردن
-          </button>
-        </form>
-      </div>
-
       <p class="text-center text-[11px] text-slate-400 font-medium">
         اطلاعات دبیران و دانش‌آموزان به‌صورت رمزنگاری‌شده و همگام روی سرور ابری ذخیره می‌شود.
       </p>
@@ -4597,22 +4580,6 @@
       showToast(next === '1' ? 'حالت ثبت پیاپی با یک گوشی فعال شد.' : 'حالت تک‌ثبتی فعال شد.', 'info');
     }
 
-    function extractTokenFromInput(raw) {
-      const str = String(raw || '').trim();
-      const m = str.match(/[?&]t=([a-z0-9]+)/i) || str.match(/#t=([a-z0-9]+)/i);
-      if (m) return m[1].toLowerCase();
-      return str.toLowerCase();
-    }
-
-    async function handleOpenByCode(e) {
-      e.preventDefault();
-      const raw = document.getElementById('quickSessionCodeInput').value;
-      const token = extractTokenFromInput(raw);
-      if (!token) return;
-      isStudentPreviewMode = false;
-      await showStudentCheckinView(token);
-    }
-
     // ==================== ۲. مدیریت کلاس‌ها + سیستم عضویت و تأیید دانش‌آموزان ====================
     function getClassJoinUrl(joinCode) {
       const base = `${window.location.origin}${window.location.pathname}`;
@@ -7985,7 +7952,6 @@
       const submitHandlers = {
         handleLogin,
         handleRegister,
-        handleOpenByCode,
         handleCreateSession,
         handleAddClass,
         handleAddTicket,
